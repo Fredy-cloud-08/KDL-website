@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>photographes by KDL</title>
+<meta name="claude:search" content="Portfolio-Website eines jungen Sportfotografen, der jede Sportart fotografiert, hier mit Handball- und Fussballbildern. Im Startbild zeigt ein Kamerasucher seine Bilder mit Autofokus und Verschluss, eine Scroll-Geschichte führt Bild für Bild durch einen Spieltag, ein 3D-Karussell zeigt Highlights mit Zoom auf Details, durch eine sich öffnende Kamerablende betritt man eine 3D-Halle mit den sieben besten Bildern im Scheinwerferlicht, dazu eine Bento-Galerie, ein Kurzporträt des Fotografen mit Link auf eine eigene Seite «Über mich», die Sportarten und ein Anfrageformular. Dunkel, mit Glas-Navigation, wie ein modernes Sportmagazin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<nav class="gnav" aria-label="Hauptnavigation" data-glass data-glass-refraction="60" data-glass-depth="16" data-glass-dispersion="40" data-glass-frost="24">
+  <a class="logo" href="#top">KDL<b>.</b></a>
+  <ul><li><a href="#spieltag">Spieltag</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#halle">Halle</a></li><li><a href="#galerie">Galerie</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="amb" id="amb" aria-hidden="true"></div>
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <h1 class="title"><span><i style="--i:0">photographes</i></span><span><i style="--i:1">by <em>KDL</em></i></span></h1>
+      <p>Sportfotografie für jede Sportart. In der Halle, auf dem Platz, an der Strecke und überall, wo es um Sekunden geht.</p>
+      <div class="btns"><a class="btn acc" href="#galerie">Galerie ansehen</a><a class="btn" href="https://www.instagram.com/_.photographes_by_kdl._/">Instagram</a></div>
+      <a class="feature" href="#spieltag" data-glass data-glass-refraction="70" data-glass-depth="18" data-glass-dispersion="50" data-glass-frost="28">
+        <img src="img/h07.jpg" alt="">
+        <div><b>Ein Spieltag in der Halle</b><span>8 Bilder, scrollen und mitgehen →</span></div>
+      </a>
+    </div>
+    <div class="vf-wrap">
+      <figure class="vf" id="vf" aria-roledescription="Kamerasucher" aria-label="Ausgewählte Bilder im Kamerasucher">
+        <div class="vf-img" id="vf-img"></div>
+        <div class="vf-hud" aria-hidden="true">
+          <div class="pts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="af" id="af"><b></b><b></b><b></b><b></b></div>
+          <span class="hud tl"><span class="rec"></span>AF-C · SERIE</span>
+          <span class="hud tr"><span class="lock">● FOKUS</span></span>
+          <span class="hud bl" id="vf-cap"></span>
+          <span class="hud br" id="vf-count"></span>
+        </div>
+        <div class="shutter" aria-hidden="true"><i></i><i></i></div>
+        <div class="flash" aria-hidden="true"></div>
+      </figure>
+      <div class="vf-bar">
+        <div class="strip" id="strip" role="group" aria-label="Bild wählen"></div>
+        <button class="shoot" id="shoot" type="button" aria-label="Auslösen: nächstes Bild"></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="court" aria-hidden="true"></div>
+
+<section class="tour" id="spieltag" style="--n:7" aria-label="Ein Spieltag in der Halle">
+  <div class="t-sticky">
+    <div class="t-back" id="tback" aria-hidden="true"></div>
+    <div class="t-frame" id="tframe" aria-hidden="true"></div>
+    <ol class="t-beats" id="tbeats"></ol>
+    <div class="t-meta" aria-hidden="true"><span class="t-count mono" id="tcount">01 / 08</span><div class="t-bar" id="tbar"></div><span class="t-count mono">STV Willisau</span></div>
+  </div>
+</section>
+
+<section class="band" id="highlights"><div class="wrap">
+  <div class="rw-head">
+    <div><h2>Vom Platz</h2><p>Fussball im Nebel und unter Flutlicht. Bild in der Mitte antippen und auf die Details zoomen.</p></div>
+    <div class="ctl"><button class="ib" id="rw-prev" aria-label="Vorheriges Bild">←</button><button class="ib" id="rw-play" aria-label="Automatik pausieren">❚❚</button><button class="ib" id="rw-next" aria-label="Nächstes Bild">→</button></div>
+  </div>
+  <div class="rw" id="rw">
+    <div class="rw-stage" id="rw-stage" tabindex="0" aria-roledescription="Karussell" aria-label="Fussball-Highlights, Pfeiltasten zum Drehen">
+      <div class="rw-grid" aria-hidden="true"></div><div class="rw-floor" aria-hidden="true"></div>
+      <span class="rw-label mono" aria-hidden="true">KDL / TRAINING / NEBEL + FLUTLICHT</span>
+      <div class="rw-data mono" id="rw-data" aria-live="polite"></div>
+    </div>
+    <ol class="ticks" id="rw-ticks"></ol>
+  </div>
+</div></section>
+
+<section class="hall" id="halle" aria-label="Die Halle: ein 3D-Gang durch die besten Momente">
+  <div class="h-sticky">
+    <canvas id="hall-c" aria-hidden="true"></canvas>
+    <div class="h-intro" id="h-intro">
+      <h2>Die Halle</h2>
+      <p>Die sieben besten Momente. Wischen, um die Blende zu öffnen.</p>
+      <span class="swipe" aria-hidden="true"><i></i></span>
+    </div>
+    <div class="h-cap" id="h-cap" aria-live="polite"><span class="mono" id="h-num"></span><b id="h-title"></b></div>
+    <div class="h-end" id="h-end"><h2>Ende der Halle</h2><p>Dein Verein, dein Spiel?</p><div class="btns"><a class="btn acc" href="#kontakt">Anfrage stellen</a><a class="btn" href="#galerie">Zur Galerie</a></div></div>
+    <p class="h-load mono" id="h-load">Halle wird geladen …</p>
+    <div class="t-meta" aria-hidden="true"><span class="t-count mono">Eingang</span><div class="t-bar" id="h-bar"></div><span class="t-count mono">KDL.</span></div>
+  </div>
+</section>
+
+<dialog class="look" id="look" aria-label="Bild im Detail"><div class="lv">
+  <div class="lv-stage"><div class="lv-pic" id="lv-pic"><div class="cam" id="cam"><img id="lv-img" alt=""></div></div></div>
+  <div class="lv-panel">
+    <div class="lv-top"><span class="mono" id="lv-num" style="color:var(--acc)"></span><button class="ib" id="lv-close" aria-label="Schliessen">✕</button></div>
+    <h3 id="lv-title"></h3>
+    <p>Im Bild: Punkt antippen, die Kamera fährt heran. Nochmals antippen zoomt zurück.</p>
+    <ul class="inlook" id="lv-list"></ul>
+    <div class="lv-nav"><button class="ib" id="lv-prev">← Vorheriges</button><button class="ib" id="lv-next">Nächstes →</button></div>
+  </div>
+</div></dialog>
+
+<section class="band" id="galerie"><div class="wrap">
+  <div class="head"><h2>Galerie</h2><p>Handball und Fussball als Auswahl. Fotografiert wird jede Sportart. Antippen für die Vollbildansicht.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Galerie filtern"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="ueber"><div class="wrap">
+  <div class="ab ab-teaser">
+    <div class="ab-pic rv">
+      <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="ringpath" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#ringpath" textLength="548">SPORTFOTOGRAFIE · JEDE SPORTART · PHOTOGRAPHES BY KDL ·</textPath></text></svg></div>
+      <div class="portrait"><img src="img/kaspar.jpg" alt="Kaspar kniend mit Kamera und Teleobjektiv am Spielfeldrand"></div>
+    </div>
+    <div>
+      <h2 class="rv">Hinter der Kamera</h2>
+      <p class="ab-name rv" style="--d:.08s">Kaspar, <span>KDL</span></p>
+      <p class="rv" style="--d:.16s">Ich fotografiere Sport, egal welchen: Handball in der Halle, Fussball unter Flutlicht, Unihockey, Volleyball, Leichtathletik oder ein Turnier am Wochenende. Hauptsache, es ist schnell, laut und echt.</p>
+      <div class="btns rv" style="--d:.24s"><a class="btn acc" href="ueber.html">Mehr über mich</a><a class="btn" href="#kontakt">Anfrage stellen</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band work" id="sport"><div class="wrap">
+  <div class="head"><h2>Jede Sportart</h2><p>Was ich fotografiere und für wen.</p></div>
+  <div class="list">
+    <div class="item rv"><h3>Spiele und Matches</h3><p>Handball, Fussball, Unihockey, Volleyball, Basketball, Eishockey und mehr. Vom Anpfiff bis zum Schlusspfiff.</p></div>
+    <div class="item rv" style="--d:.1s"><h3>Turniere und Events</h3><p>Leichtathletik, Turnfeste, Läufe, Bike- und Skirennen, Grümpelturniere. Wo Sport ist, bin ich gern dabei.</p></div>
+    <div class="item rv" style="--d:.2s"><h3>Teams und Porträts</h3><p>Mannschaftsfotos, Spielerporträts und Trainingsbilder für Vereine, Websites und Social Media.</p></div>
+  </div>
+  <p class="sports mono rv">Handball · Fussball · Unihockey · Volleyball · Basketball · Eishockey · Tennis · Leichtathletik · Turnen · Schwingen · Velo · Ski · und deine Sportart</p>
+</div></section>
+
+<section class="band" id="kontakt"><div class="wrap contact">
+  <div>
+    <h2 class="rv">Dein Spiel <span>im Bild?</span></h2>
+    <p class="lead">Für Vereine, Teams, Turniere und Events in jeder Sportart. Schreib mir auf Instagram oder bereite hier deine Anfrage vor.</p>
+    <a class="btn acc" href="https://www.instagram.com/_.photographes_by_kdl._/">@_.photographes_by_kdl._</a>
+  </div>
+  <form id="form" novalidate>
+    <div class="two">
+      <div><label for="f-name">Name / Verein</label><input id="f-name" autocomplete="name"></div>
+      <div><label for="f-sport">Sportart</label><select id="f-sport"><option>Handball</option><option>Fussball</option><option>Unihockey</option><option>Volleyball</option><option>Basketball</option><option>Eishockey</option><option>Leichtathletik</option><option>Turnen</option><option>Andere Sportart</option></select></div>
+    </div>
+    <div class="two">
+      <div><label for="f-date">Datum des Spiels</label><input id="f-date" type="date"></div>
+      <div><label for="f-place">Ort / Halle</label><input id="f-place"></div>
+    </div>
+    <div><label for="f-msg">Nachricht</label><textarea id="f-msg"></textarea></div>
+    <div class="btns" style="align-items:center"><button class="btn" type="submit">Anfrage kopieren</button><p class="note" id="note" role="status"></p></div>
+  </form>
+</div></section>
+
+<footer><span>© 2026 photographes by KDL. Alle Bilder urheberrechtlich geschützt.</span><a href="#top">Nach oben</a></footer>
+
+<dialog class="lb" id="lb" aria-label="Bildansicht"><div class="lbi">
+  <header><span id="cap"></span><button class="ib" id="close" aria-label="Schliessen">✕</button></header>
+  <figure><img id="lbimg" alt=""></figure>
+  <div class="row"><button class="ib" id="prev" aria-label="Vorheriges Bild">←</button><span id="pos" class="mono" style="align-self:center;color:#aaa;min-width:5em;text-align:center"></span><button class="ib" id="next" aria-label="Nächstes Bild">→</button></div>
+</div></dialog>
+
+<script src="app.js"></script>
+<script src="glass.js"></script>
+<script src="hall.js"></script>
+</body>
+</html>
