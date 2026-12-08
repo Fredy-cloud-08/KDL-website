@@ -345,9 +345,9 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);display:flex;
 .lens-scale{position:absolute;inset:8.5%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgb(255 255 255/.35) 0 .4deg,transparent .4deg 6deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 66%,#000 67%,#000 70%,transparent 71%)}
 .lens-pic{position:absolute;inset:13%;border-radius:50%;overflow:hidden;border:4px solid var(--acc);box-shadow:0 0 0 10px rgb(13 14 16/.6),0 0 60px rgb(0 186 0/.25)}
 .lens-pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
-.snap{position:absolute;right:-2%;bottom:0;width:44%;margin:0;padding:8px 8px 10px;background:#f3f2ef;border-radius:6px;box-shadow:0 24px 50px rgb(0 0 0/.55);transform:rotate(6deg)}
-.snap img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
-.snap figcaption{color:#111;font-size:11px;margin-top:7px;text-align:center}
+.snap{position:absolute;right:-2%;bottom:0;width:36%;margin:0;padding:8px 8px 10px;background:#f3f2ef;border-radius:6px;box-shadow:0 24px 50px rgb(0 0 0/.55);transform:rotate(6deg)}
+.snap img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.snap figcaption{color:#111;font-size:10px;white-space:nowrap;letter-spacing:0;margin-top:7px;text-align:center}
 .eyebrow{color:var(--acc-hi);text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}
 .me-name{font-size:clamp(52px,6.4vw,104px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 22px}
 .me-name span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.08em}
@@ -417,7 +417,7 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);display:flex;
 .me-cta .btns{justify-content:center}
 @media(max-width:1000px){.svc,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lens-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.win-body{grid-template-columns:minmax(0,1fr)}.lens{width:min(86%,400px)}.kq{grid-template-columns:minmax(0,1fr)}.win-bar .mono:not(.live){display:none}}
-@media(max-width:600px){.me{padding:88px 10px 32px}.win{border-radius:20px}.win-body{padding:22px 16px 26px}.win .facts{grid-template-columns:minmax(0,1fr)}.svc,.steps{grid-template-columns:minmax(0,1fr)}.lens-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.snap{width:42%;right:-4%}}
+@media(max-width:600px){.me{padding:88px 10px 32px}.win{border-radius:20px}.win-body{padding:22px 16px 26px}.win .facts{grid-template-columns:minmax(0,1fr)}.svc,.steps{grid-template-columns:minmax(0,1fr)}.lens-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.snap{width:38%;right:-4%}}
 @media(prefers-reduced-motion:reduce){.lens-ring,.ticker-in,.live b{animation:none}.js .win,.js .lens-pic img,.js .me-name i,.js .win-copy>*,.js .snap{clip-path:none;opacity:1;filter:none;transform:none;translate:none;transition:none}}
 /* six links: keep them whole, drop the two scroll-story links on small phones */
 .gnav ul li{flex:none}
