@@ -405,6 +405,9 @@ lb.addEventListener("touchend", (e) => { if (tx0 === null) return; const d = e.c
 
 /* ---------------- contact ---------------- */
 const form = document.getElementById("form"), note = document.getElementById("note");
+// Web3Forms access key (sent to kaspar.lutz@bluewin.ch by web3forms.com). Empty: open the mail app instead.
+const W3F_KEY = "";
+const MAIL_TO = "kaspar.lutz@bluewin.ch";
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const v = (id) => document.getElementById(id).value.trim();
@@ -413,24 +416,28 @@ form.addEventListener("submit", async (e) => {
   if (!v("f-name") || !v("f-msg")) return bad("Bitte Name und Nachricht ausfüllen.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("f-mail"))) return bad("Bitte eine gültige E-Mail-Adresse angeben, damit Kaspar antworten kann.");
   if (v("f-honey")) return;
+  const subject = `Anfrage Sportfotografie: ${v("f-name")} (${v("f-sport")})`;
+  const fields = { Name: v("f-name"), "E-Mail": v("f-mail"), Sportart: v("f-sport"), Datum: v("f-date") || "offen", Ort: v("f-place") || "offen", Nachricht: v("f-msg") };
+  const viaMailApp = (msg) => {
+    const body = Object.entries(fields).map(([k, x]) => k === "Nachricht" ? `\n${x}` : `${k}: ${x}`).join("\n");
+    location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    note.className = "note ok";
+    note.innerHTML = `${msg} Falls sich nichts öffnet: <a href="mailto:${MAIL_TO}">${MAIL_TO}</a>`;
+  };
+  if (!W3F_KEY) return viaMailApp("Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage. Nur noch auf Senden tippen.");
   btn.disabled = true; note.className = "note"; note.textContent = "Wird gesendet …";
   try {
-    const r = await fetch("https://formsubmit.co/ajax/kaspar.lutz@bluewin.ch", {
+    const r = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: `Anfrage Sportfotografie: ${v("f-name")} (${v("f-sport")})`,
-        _template: "table", _captcha: "false", _replyto: v("f-mail"),
-        Name: v("f-name"), "E-Mail": v("f-mail"), Sportart: v("f-sport"),
-        Datum: v("f-date") || "offen", Ort: v("f-place") || "offen", Nachricht: v("f-msg")
-      })
+      body: JSON.stringify({ access_key: W3F_KEY, subject, from_name: "photographes by KDL Website", replyto: v("f-mail"), botcheck: "", ...fields })
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || String(d.success) !== "true") throw new Error(d.message || r.status);
+    if (!r.ok || !d.success) throw new Error(d.message || r.status);
     form.reset(); note.className = "note ok"; note.textContent = "Danke! Deine Anfrage ist bei Kaspar angekommen.";
   } catch (err) {
-    note.className = "note err";
-    note.innerHTML = 'Senden hat nicht geklappt. Bitte schreib direkt an <a href="mailto:kaspar.lutz@bluewin.ch">kaspar.lutz@bluewin.ch</a>.';
+    viaMailApp("Direktes Senden hat nicht geklappt. Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage.");
   } finally { btn.disabled = false; }
 });
+
 }
