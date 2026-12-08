@@ -15,7 +15,7 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
 const pad = (n) => String(n).padStart(2, "0");
-const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+const THREE_URL = "vendor/three.min.js";
 
 // the best moments, in walking order: [gallery file, full-size file]
 const BEST = [
