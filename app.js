@@ -408,9 +408,29 @@ const form = document.getElementById("form"), note = document.getElementById("no
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const v = (id) => document.getElementById(id).value.trim();
-  if (!v("f-name") || !v("f-msg")) { note.className = "note err"; note.textContent = "Bitte Name und Nachricht ausfüllen."; return; }
-  const t = `Anfrage Sportfotografie\nVon: ${v("f-name")}\nSportart: ${v("f-sport")}\nDatum: ${v("f-date") || "offen"}\nOrt: ${v("f-place") || "offen"}\n\n${v("f-msg")}`;
-  try { await navigator.clipboard.writeText(t); note.className = "note ok"; note.textContent = "Kopiert. Jetzt als Instagram-Nachricht einfügen."; }
-  catch (err) { note.className = "note"; note.textContent = "Bitte als Instagram-Nachricht senden."; }
+  const btn = form.querySelector("button[type=submit]");
+  const bad = (t) => { note.className = "note err"; note.textContent = t; };
+  if (!v("f-name") || !v("f-msg")) return bad("Bitte Name und Nachricht ausfüllen.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("f-mail"))) return bad("Bitte eine gültige E-Mail-Adresse angeben, damit Kaspar antworten kann.");
+  if (v("f-honey")) return;
+  btn.disabled = true; note.className = "note"; note.textContent = "Wird gesendet …";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/kaspar.lutz@bluewin.ch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `Anfrage Sportfotografie: ${v("f-name")} (${v("f-sport")})`,
+        _template: "table", _captcha: "false", _replyto: v("f-mail"),
+        Name: v("f-name"), "E-Mail": v("f-mail"), Sportart: v("f-sport"),
+        Datum: v("f-date") || "offen", Ort: v("f-place") || "offen", Nachricht: v("f-msg")
+      })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || String(d.success) !== "true") throw new Error(d.message || r.status);
+    form.reset(); note.className = "note ok"; note.textContent = "Danke! Deine Anfrage ist bei Kaspar angekommen.";
+  } catch (err) {
+    note.className = "note err";
+    note.innerHTML = 'Senden hat nicht geklappt. Bitte schreib direkt an <a href="mailto:kaspar.lutz@bluewin.ch">kaspar.lutz@bluewin.ch</a>.';
+  } finally { btn.disabled = false; }
 });
 }

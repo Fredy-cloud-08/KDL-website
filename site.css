@@ -262,6 +262,9 @@ textarea{min-height:130px;resize:vertical}
 .note{margin:0;min-height:1.6em;font-size:15px;color:var(--mute)}
 .note.err{color:#ff6b6b}
 .note.ok{color:var(--acc-hi)}
+.note a{color:inherit}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.form-foot .btn:disabled{opacity:.6;cursor:wait}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px}
 .lb{border:0;padding:0;background:#000000f2;color:var(--ink);width:100vw;height:100vh;max-width:none;max-height:none;margin:0}
 .lb::backdrop{background:#000}
