@@ -39,9 +39,24 @@
 <body>
 
 <nav class="gnav" aria-label="Hauptnavigation" data-glass data-glass-refraction="60" data-glass-depth="16" data-glass-dispersion="40" data-glass-frost="24">
-  <a class="logo" href="index.html">KDL<b>.</b></a>
-  <ul><li><a href="index.html#spieltag">Spieltag</a></li><li><a href="index.html#highlights">Highlights</a></li><li><a href="index.html#halle">Halle</a></li><li><a href="index.html#galerie">Galerie</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="index.html#kontakt">Kontakt</a></li></ul>
+  <a class="logo" href="index.html" aria-label="photographes by KDL, Startseite"><span class="logo-mark">KDL<b>.</b></span><span class="logo-sub"><i class="pulse"></i>Sportfotografie</span></a>
+  <ul class="nav-links"><li><a href="index.html#spieltag" data-sec="spieltag"><small>01</small><span data-t="Spieltag">Spieltag</span></a></li><li><a href="index.html#highlights" data-sec="highlights"><small>02</small><span data-t="Highlights">Highlights</span></a></li><li><a href="index.html#halle" data-sec="halle"><small>03</small><span data-t="Halle">Halle</span></a></li><li><a href="index.html#galerie" data-sec="galerie"><small>04</small><span data-t="Galerie">Galerie</span></a></li><li><a href="ueber.html" data-sec="ueber"><small>05</small><span data-t="Über mich">Über mich</span></a></li><li class="nav-ind" aria-hidden="true"></li></ul>
+  <a class="nav-cta" href="index.html#kontakt"><span>Anfrage</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet"><span>Menü</span><i aria-hidden="true"></i></button>
+  <span class="nav-prog" aria-hidden="true"></span>
 </nav>
+<div class="nav-sheet" id="nav-sheet" hidden>
+  <p class="mono nav-sheet-k">photographes by KDL · Menü</p>
+  <ol>
+    <li><a href="index.html#spieltag"><small>01</small><span><b>Spieltag</b><em>8 Bilder durch einen Spieltag</em></span><img src="img/h07.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="index.html#highlights"><small>02</small><span><b>Highlights</b><em>Die stärksten Momente</em></span><img src="img/f07.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="index.html#halle"><small>03</small><span><b>Halle</b><em>3D-Gang durch die Bilder</em></span><img src="img/h03.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="index.html#galerie"><small>04</small><span><b>Galerie</b><em>Alle Bilder nach Sportart</em></span><img src="img/f02.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="ueber.html"><small>05</small><span><b>Über mich</b><em>Kaspar hinter der Kamera</em></span><img src="img/kaspar.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="index.html#kontakt"><small>06</small><span><b>Kontakt</b><em>Anfrage direkt an Kaspar</em></span><img src="img/n06.jpg" alt="" loading="lazy"></a></li>
+  </ol>
+  <p class="nav-sheet-f"><a href="https://www.instagram.com/_.photographes_by_kdl._/">Instagram</a><a href="mailto:kaspar.lutz@bluewin.ch">kaspar.lutz@bluewin.ch</a></p>
+</div>
 
 <main class="band"><div class="legal">
   <p class="mono eyebrow">Rechtliches</p>
@@ -97,6 +112,7 @@
 
 <footer><span>© 2026 photographes by KDL. Alle Bilder urheberrechtlich geschützt.</span><span><a href="rechtliches.html">Impressum &amp; Datenschutz</a> · <a href="index.html">Zur Startseite</a></span></footer>
 
+<script src="nav.js"></script>
 <script src="glass.js"></script>
 </body>
 </html>

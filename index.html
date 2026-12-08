@@ -30,21 +30,32 @@
 </head>
 <body>
 <nav class="gnav" aria-label="Hauptnavigation" data-glass data-glass-refraction="60" data-glass-depth="16" data-glass-dispersion="40" data-glass-frost="24">
-  <a class="logo" href="#top">KDL<b>.</b></a>
-  <ul><li><a href="#spieltag">Spieltag</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#halle">Halle</a></li><li><a href="#galerie">Galerie</a></li><li><a href="ueber.html">Über mich</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  <a class="logo" href="#top" aria-label="photographes by KDL, Startseite"><span class="logo-mark">KDL<b>.</b></span><span class="logo-sub"><i class="pulse"></i>Sportfotografie</span></a>
+  <ul class="nav-links"><li><a href="#spieltag" data-sec="spieltag"><small>01</small><span data-t="Spieltag">Spieltag</span></a></li><li><a href="#highlights" data-sec="highlights"><small>02</small><span data-t="Highlights">Highlights</span></a></li><li><a href="#halle" data-sec="halle"><small>03</small><span data-t="Halle">Halle</span></a></li><li><a href="#galerie" data-sec="galerie"><small>04</small><span data-t="Galerie">Galerie</span></a></li><li><a href="ueber.html" data-sec="ueber"><small>05</small><span data-t="Über mich">Über mich</span></a></li><li class="nav-ind" aria-hidden="true"></li></ul>
+  <a class="nav-cta" href="#kontakt"><span>Anfrage</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet"><span>Menü</span><i aria-hidden="true"></i></button>
+  <span class="nav-prog" aria-hidden="true"></span>
 </nav>
+<div class="nav-sheet" id="nav-sheet" hidden>
+  <p class="mono nav-sheet-k">photographes by KDL · Menü</p>
+  <ol>
+    <li><a href="#spieltag"><small>01</small><span><b>Spieltag</b><em>8 Bilder durch einen Spieltag</em></span><img src="img/h07.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#highlights"><small>02</small><span><b>Highlights</b><em>Die stärksten Momente</em></span><img src="img/f07.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#halle"><small>03</small><span><b>Halle</b><em>3D-Gang durch die Bilder</em></span><img src="img/h03.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#galerie"><small>04</small><span><b>Galerie</b><em>Alle Bilder nach Sportart</em></span><img src="img/f02.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="ueber.html"><small>05</small><span><b>Über mich</b><em>Kaspar hinter der Kamera</em></span><img src="img/kaspar.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#kontakt"><small>06</small><span><b>Kontakt</b><em>Anfrage direkt an Kaspar</em></span><img src="img/n06.jpg" alt="" loading="lazy"></a></li>
+  </ol>
+  <p class="nav-sheet-f"><a href="https://www.instagram.com/_.photographes_by_kdl._/">Instagram</a><a href="mailto:kaspar.lutz@bluewin.ch">kaspar.lutz@bluewin.ch</a></p>
+</div>
 
 <header class="hero" id="top">
   <div class="amb" id="amb" aria-hidden="true"></div>
   <div class="hero-grid wrap">
     <div class="hero-copy">
       <h1 class="title"><span><i style="--i:0">photographes</i></span><span><i style="--i:1">by <em>KDL</em></i></span></h1>
-      <p>Sportfotografie für jede Sportart. In der Halle, auf dem Platz, an der Strecke und überall, wo es um Sekunden geht.</p>
-      <div class="btns"><a class="btn acc" href="#galerie">Galerie ansehen</a><a class="btn" href="https://www.instagram.com/_.photographes_by_kdl._/">Instagram</a></div>
-      <a class="feature" href="#spieltag" data-glass data-glass-refraction="70" data-glass-depth="18" data-glass-dispersion="50" data-glass-frost="28">
-        <img src="img/h07.jpg" alt="">
-        <div><b>Ein Spieltag in der Halle</b><span>8 Bilder, scrollen und mitgehen →</span></div>
-      </a>
+      <p class="hero-kicker mono"><i class="pulse"></i>Sportfotografie aus Willisau</p>
+      <p class="hero-lead">Ich halte die Sekunden fest, die ein Spiel entscheiden: den Sprungwurf kurz vor dem Abschluss, den Jubel nach dem Tor und den Blick danach. In der Halle, auf dem Rasen und an jeder Strecke.</p>
     </div>
     <div class="vf-wrap">
       <figure class="vf" id="vf" aria-roledescription="Kamerasucher" aria-label="Ausgewählte Bilder im Kamerasucher">
@@ -187,6 +198,7 @@
 </div></dialog>
 
 <script src="app.js"></script>
+<script src="nav.js"></script>
 <script src="glass.js"></script>
 <script src="hall.js"></script>
 </body>
