@@ -237,17 +237,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .item:nth-child(3){border-color:var(--ink)}
 .item h3{font-size:32px;text-transform:uppercase;margin-bottom:8px}
 .item p{margin:0;color:var(--mute)}
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:center}
 .contact h2{font-size:clamp(44px,7vw,88px);text-transform:uppercase}
 .contact h2 span{color:var(--acc)}
 .contact .lead{font-size:18px;color:#dcdcdc;margin:20px 0 28px;max-width:38ch}
-form{display:grid;gap:16px;align-content:start}
+form{display:grid;gap:18px;align-content:start}
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px rgb(0 0 0/.35)}
+.form-card .eyebrow{margin:0}
+.how{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.how li{display:flex;align-items:center;gap:14px;color:#dcdcdc}
+.how b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--acc);color:var(--acc-hi);font:600 14px var(--mono)}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:4px}
 label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
-input,textarea,select{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border-radius:10px;border:1px solid #3a3d42;background:var(--panel);color:var(--ink)}
+input,textarea,select{display:block;width:100%;margin:0;font:16px/24px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid #3a3d42;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .2s}
+input,select{height:52px}
+input:hover,textarea:hover,select:hover{border-color:#55595f}
+input::placeholder,textarea::placeholder{color:#6d7177}
+input[type=date]{min-height:52px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);cursor:pointer}
+select{padding-right:44px;cursor:pointer;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23a3a6ab' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}
 textarea{min-height:130px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.note{margin:0;min-height:1.6em;font-size:15px}
+.note{margin:0;min-height:1.6em;font-size:15px;color:var(--mute)}
 .note.err{color:#ff6b6b}
+.note.ok{color:var(--acc-hi)}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px}
 .lb{border:0;padding:0;background:#000000f2;color:var(--ink);width:100vw;height:100vh;max-width:none;max-height:none;margin:0}
 .lb::backdrop{background:#000}
@@ -408,3 +422,4 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);display:flex;
 /* six links: keep them whole, drop the two scroll-story links on small phones */
 .gnav ul li{flex:none}
 @media(max-width:600px){.gnav ul li:nth-child(-n+2){display:none}.gnav ul a{padding:10px 7px;font-size:14px}}
+@media(max-width:1000px){.contact{grid-template-columns:minmax(0,1fr);align-items:start}.contact-copy .lead{max-width:52ch}}

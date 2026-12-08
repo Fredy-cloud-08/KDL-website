@@ -393,7 +393,7 @@ form.addEventListener("submit", async (e) => {
   const v = (id) => document.getElementById(id).value.trim();
   if (!v("f-name") || !v("f-msg")) { note.className = "note err"; note.textContent = "Bitte Name und Nachricht ausfüllen."; return; }
   const t = `Anfrage Sportfotografie\nVon: ${v("f-name")}\nSportart: ${v("f-sport")}\nDatum: ${v("f-date") || "offen"}\nOrt: ${v("f-place") || "offen"}\n\n${v("f-msg")}`;
-  try { await navigator.clipboard.writeText(t); note.className = "note"; note.textContent = "Kopiert. Jetzt als Instagram-Nachricht einfügen."; }
+  try { await navigator.clipboard.writeText(t); note.className = "note ok"; note.textContent = "Kopiert. Jetzt als Instagram-Nachricht einfügen."; }
   catch (err) { note.className = "note"; note.textContent = "Bitte als Instagram-Nachricht senden."; }
 });
 }

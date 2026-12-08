@@ -132,22 +132,28 @@
 </div></section>
 
 <section class="band" id="kontakt"><div class="wrap contact">
-  <div>
+  <div class="contact-copy">
     <h2 class="rv">Dein Spiel <span>im Bild?</span></h2>
     <p class="lead">Für Vereine, Teams, Turniere und Events in jeder Sportart. Schreib mir auf Instagram oder bereite hier deine Anfrage vor.</p>
+    <ol class="how">
+      <li><b>1</b><span>Formular ausfüllen</span></li>
+      <li><b>2</b><span>Anfrage kopieren</span></li>
+      <li><b>3</b><span>Auf Instagram einfügen und senden</span></li>
+    </ol>
     <a class="btn acc" href="https://www.instagram.com/_.photographes_by_kdl._/">@_.photographes_by_kdl._</a>
   </div>
-  <form id="form" novalidate>
+  <form id="form" class="form-card" novalidate>
+    <p class="mono eyebrow">Anfrage vorbereiten</p>
     <div class="two">
-      <div><label for="f-name">Name / Verein</label><input id="f-name" autocomplete="name"></div>
+      <div><label for="f-name">Name / Verein</label><input id="f-name" autocomplete="name" placeholder="Dein Name oder Verein"></div>
       <div><label for="f-sport">Sportart</label><select id="f-sport"><option>Handball</option><option>Fussball</option><option>Unihockey</option><option>Volleyball</option><option>Basketball</option><option>Eishockey</option><option>Leichtathletik</option><option>Turnen</option><option>Andere Sportart</option></select></div>
     </div>
     <div class="two">
       <div><label for="f-date">Datum des Spiels</label><input id="f-date" type="date"></div>
-      <div><label for="f-place">Ort / Halle</label><input id="f-place"></div>
+      <div><label for="f-place">Ort / Halle</label><input id="f-place" placeholder="Wo findet es statt?"></div>
     </div>
-    <div><label for="f-msg">Nachricht</label><textarea id="f-msg"></textarea></div>
-    <div class="btns" style="align-items:center"><button class="btn" type="submit">Anfrage kopieren</button><p class="note" id="note" role="status"></p></div>
+    <div><label for="f-msg">Nachricht</label><textarea id="f-msg" placeholder="Worum geht es? Spiel, Turnier, Teamfoto …"></textarea></div>
+    <div class="form-foot"><button class="btn acc" type="submit">Anfrage kopieren</button><p class="note" id="note" role="status">Danach auf Instagram einfügen.</p></div>
   </form>
 </div></section>
 
