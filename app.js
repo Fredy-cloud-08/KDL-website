@@ -43,18 +43,34 @@ function show(i) {
 }
 const mod6 = (i) => ((i % shots.length) + shots.length) % shots.length;
 
-// one cycle: defocused frame, AF hunts from a nearby point, locks, the image snaps sharp
+// the frame is wider than the 2:3 photos: crop so the subject sits in the upper third,
+// then map the AF point from photo coordinates into frame coordinates
+function frame(s, im) {
+  const W = vf.clientWidth, H = vf.clientHeight, ar = (im.naturalWidth / im.naturalHeight) || 2 / 3;
+  let x = s.x, y = s.y, sz = s.s;
+  if (W && H && W / H > ar) {
+    const ih = W / ar, o = ih - H, p = Math.min(1, Math.max(0, (s.y / 100 * ih - .38 * H) / o));
+    im.style.objectPosition = `50% ${(p * 100).toFixed(1)}%`;
+    y = (s.y / 100 * ih - o * p) / H * 100;
+  } else if (W && H) {
+    const iw = H * ar, o = iw - W, p = Math.min(1, Math.max(0, (s.x / 100 * iw - .5 * W) / o));
+    im.style.objectPosition = `${(p * 100).toFixed(1)}% 50%`;
+    x = (s.x / 100 * iw - o * p) / W * 100; sz = s.s * iw / W;
+  }
+  return { x, y, s: sz };
+}
+const setAf = (x, y, sz) => { af.style.setProperty("--x", x + "%"); af.style.setProperty("--y", y + "%"); af.style.setProperty("--s", sz + "%"); };
+
+// one cycle: AF hunts from a nearby point, locks on the face, the frame settles (no blur)
 function focus(auto) {
-  const s = shots[shot], im = vImgs[shot];
+  const im = vImgs[shot], f = frame(shots[shot], im);
   clearVf();
-  if (reduced.matches) { af.style.setProperty("--x", s.x + "%"); af.style.setProperty("--y", s.y + "%"); af.style.setProperty("--s", s.s + "%"); vf.className = "vf locked"; im.style.setProperty("--fb", "0px"); return; }
+  if (reduced.matches) { setAf(f.x, f.y, f.s); vf.className = "vf locked"; im.style.setProperty("--fe", "1"); im.style.setProperty("--fs", "1"); return; }
   vf.className = "vf search";
-  im.style.setProperty("--fb", "7px"); im.style.setProperty("--fs", "1.025");
-  af.style.setProperty("--x", clamp(s.x + (Math.random() * 40 - 20), 22, 78) + "%");
-  af.style.setProperty("--y", clamp(s.y + 18 + Math.random() * 20, 20, 75) + "%");
-  af.style.setProperty("--s", s.s * 1.6 + "%");
-  later(() => { af.style.setProperty("--x", s.x + "%"); af.style.setProperty("--y", s.y + "%"); af.style.setProperty("--s", s.s + "%"); }, 380);
-  later(() => { vf.className = "vf locked"; im.style.setProperty("--fb", "0px"); im.style.setProperty("--fs", "1"); }, 1150);
+  im.style.setProperty("--fe", ".86"); im.style.setProperty("--fs", "1.03");
+  setAf(clamp(f.x + (Math.random() * 40 - 20), 22, 78), clamp(f.y + 18 + Math.random() * 20, 20, 75), f.s * 1.6);
+  later(() => setAf(f.x, f.y, f.s), 380);
+  later(() => { vf.className = "vf locked"; im.style.setProperty("--fe", "1"); im.style.setProperty("--fs", "1"); }, 1150);
   if (auto) later(() => fire(true), 3900);
 }
 // focal-plane shutter: curtains close, the frame changes, curtains open, a short flash
@@ -64,11 +80,12 @@ function fire(auto) {
   vf.classList.add("shut");
   later(() => {
     show(shot + 1);
-    vImgs[shot].style.setProperty("--fb", "7px");
+    vImgs[shot].style.setProperty("--fe", ".86"); vImgs[shot].style.setProperty("--fs", "1.03");
     vf.classList.remove("shut"); vf.classList.add("fired");
     later(() => focus(auto && vfVisible), 160);
   }, 120);
 }
+addEventListener("resize", () => { if (shot >= 0) { const f = frame(shots[shot], vImgs[shot]); setAf(f.x, f.y, f.s); } });
 const vfPlaying = () => vfVisible && !document.hidden && !reduced.matches;
 strip.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.i); focus(vfPlaying()); });
 document.getElementById("shoot").addEventListener("click", () => fire(vfPlaying()));
